@@ -1,0 +1,53 @@
+---
+import { baseUrl } from '@/utils/functions';
+const srcLogo = baseUrl('/assets/react-testing-library.png');
+---
+
+<section class='hero1'>
+  <h2 class='am-h2'>
+    20 Projects With React Testing Library <img
+      src={srcLogo}
+      alt='React Testing Library Logo'
+    />
+  </h2>
+</section>
+
+<script>
+  import { $ } from '@/utils/functions';
+  import gsap from 'gsap';
+  import SplitText from 'gsap/SplitText';
+  gsap.registerPlugin(SplitText);
+  const $h2 = $('.am-h2');
+  const $splitedText = SplitText.create($h2, { type: 'words, chars, lines' });
+  gsap.from($splitedText.chars  , {
+    yPercent: 100,
+    autoAlpha: 0,
+    filter: 'blur(20px)',
+    stagger: {
+      amount: 1
+    }
+  });
+</script>
+
+<style>
+  .hero1 {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+
+    h2 {
+      font-size: 4vmax;
+      width: 50%;
+      align-content: center;
+      text-align: center;
+      color: white;
+
+      img {
+        width: 4vmax;
+        transform: translateY(0.6vmax);
+      }
+    }
+  }
+</style>
